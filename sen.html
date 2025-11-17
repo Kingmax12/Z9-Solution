@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Z9 solutions — Inventory Control Management</title>
+  <link rel="stylesheet" href="./sen.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="logo" src="WhatsApp Image 2025-11-04 at 12.39.17_a98de88d.jpg" alt="Z9 Logo">
+      <div>
+        <h1>Z9 solutions</h1>
+        <div class="muted">Inventory Control Management System</div>
+      </div>
+    </div>
+    <nav id ="nav">
+         <a href="sen1.html" class="nav-btn">Home</a>
+     
+       </nav>
+    <nav id="main-nav">
+      <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+      <button class="nav-btn" data-view="products">Products</button>
+      <button class="nav-btn" data-view="transactions">Transactions</button>
+      <button class="nav-btn" data-view="stats">Statistics</button>
+      <div style="width:8px"></div>
+      <button id="logoutBtn" class="nav-btn hidden">Logout</button>
+
+       <!-- User Profile -->
+      <div class="user-profile">
+        <button id="profile-btn" class="profile-btn">
+          <span id="profile-initial">U</span>
+        </button>
+        <div id="profile-menu" class="profile-menu hidden">
+          <div class="profile-header">
+            <div id="profile-name">Username</div>
+            <div class="muted small">Signed in</div>
+          </div>
+          <hr style="margin:8px 0">
+          <button class="profile-item" id="edit-profile-btn">Edit Profile</button>
+          <button class="profile-item" id="settings-btn">Settings</button>
+          <hr style="margin:8px 0">
+          <button class="profile-item logout-item" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div id="auth-area" class="card" style="max-width:520px;margin:0 auto">
+      <div class="topline">
+        <div>
+          <h2 style="margin:0">Welcome to Z9 solutions</h2>
+          <div class="muted">Sign in or create an account to continue</div>
+        </div>
+        <div class="badge">Local demo</div>
+      </div>
+
+      <div id="auth-forms">
+        <div id="signup-view">
+          <label>Username or Email</label>
+          <input id="signup-username" placeholder="example@company.com or username" />
+          <label style="margin-top:8px">Password</label>
+          <input id="signup-password" type="password" placeholder="Choose a secure password" />
+          <label style="margin-top:8px">Confirm Password</label>
+          <input id="signup-password2" type="password" placeholder="Repeat password" />
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <button id="signupBtn" class="btn">Sign up</button>
+            <button id="to-login" class="btn ghost">Already have account</button>
+          </div>
+          <div id="signup-msg"></div>
+        </div>
+
+        <div id="login-view" class="hidden">
+          <label>Username or Email</label>
+          <input id="login-username" placeholder="example@company.com or username" />
+          <label style="margin-top:8px">Password</label>
+          <input id="login-password" type="password" placeholder="Your password" />
+          <div style="display:flex; gap:8px; margin-top:12px">
+            <button id="loginBtn" class="btn">Login</button>
+            <button id="to-signup" class="btn ghost">Create account</button>
+          </div>
+          <div id="login-msg"></div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:13px" class="muted">
+        This demo stores data in your browser's localStorage. For a production app you would add a backend and secure storage.
+      </div>
+    </div>
+
+    <div id="app-area" class="hidden">
+      <div class="grid">
+        <div class="card">
+          <div class="topline">
+            <div>
+              <h3 style="margin:0">Quick Actions</h3>
+              <div class="small-muted">Add product, record purchase or sale</div>
+            </div>
+            <div>
+              <div class="muted small">Signed in as <span id="current-user" style="color:var(--accent); font-weight:700"></span></div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px">
+            <label>New product name</label>
+            <input id="prod-name" placeholder="Product name" />
+            <label style="margin-top:8px">SKU</label>
+            <input id="prod-sku" placeholder="Unique SKU (optional)" />
+            <label style="margin-top:8px">Price (per unit)</label>
+            <input id="prod-price" type="number" min="0" step="0.01" placeholder="0.00" />
+            <div style="display:flex; gap:8px; margin-top:12px;">
+              <button id="addProductBtn" class="btn">Add product</button>
+              <button id="refreshStock" class="btn ghost">Refresh</button>
+            </div>
+            <div id="prod-msg" class="muted small"></div>
+          </div>
+
+          <hr style="border:0; height:1px; background:rgba(255,255,255,0.02); margin:12px 0">
+
+          <div>
+            <label>Record transaction</label>
+            <div style="display:flex; gap:8px; margin-top:8px">
+              <select id="txn-type">
+                <option value="purchase">Purchase (incoming)</option>
+                <option value="sale">Sale (outgoing)</option>
+              </select>
+              <select id="txn-product"></select>
+              <input id="txn-qty" type="number" min="1" value="1" style="width:110px" />
+              <button id="recordTxnBtn" class="btn">Record</button>
+            </div>
+            <div id="txn-msg" class="muted small"></div>
+          </div>
+        </div>
+
+        <div class="card" id="dashboard">
+          <div class="topline">
+            <div>
+              <h3 style="margin:0">Dashboard</h3>
+              <div class="muted">Snapshot and weekly overview</div>
+            </div>
+            <div class="row-flex">
+              <div class="badge">Live</div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px" class="stat-grid">
+            <div class="card" style="padding:12px">
+              <div class="small-muted">Total products</div>
+              <div class="spark" id="stat-products">0</div>
+            </div>
+            <div class="card" style="padding:12px">
+              <div class="small-muted">Total stock units</div>
+              <div class="spark" id="stat-units">0</div>
+            </div>
+            <div class="card" style="padding:12px">
+              <div class="small-muted">Sold last 7d</div>
+              <div class="spark" id="stat-sold-7d">0</div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px 0">Top / Low Sellers (7 days)</h4>
+            <div class="card" style="padding:12px">
+              <div style="display:flex; gap:12px; align-items:center; justify-content:space-between">
+                <div>
+                  <div class="small-muted">Top seller</div>
+                  <div id="top-seller" style="font-weight:700">—</div>
+                  <div class="muted small">Units sold</div>
+                </div>
+                <div>
+                  <div class="small-muted">Least seller</div>
+                  <div id="low-seller" style="font-weight:700">—</div>
+                  <div class="muted small">Units sold</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h4 style="margin:0 0 8px 0">Recent transactions</h4>
+            <div style="max-height:200px; overflow:auto">
+              <table id="recent-txns">
+                <thead><tr><th>Date</th><th>Type</th><th>Product</th><th>Qty</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="card hidden" id="products">
+          <div class="topline">
+            <div><h3 style="margin:0">Products</h3><div class="muted">All inventory items</div></div>
+          </div>
+          <div style="max-height:520px; overflow:auto">
+            <table id="products-table">
+              <thead><tr><th>SKU</th><th>Name</th><th>Price</th><th>Stock</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="transactions">
+          <div class="topline">
+            <div><h3 style="margin:0">Transactions</h3><div class="muted">All recorded purchases and sales</div></div>
+          </div>
+          <div style="max-height:520px; overflow:auto">
+            <table id="transactions-table">
+              <thead><tr><th>Date</th><th>Type</th><th>SKU</th><th>Product</th><th>Qty</th><th>User</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card hidden" id="stats">
+          <div class="topline">
+            <div><h3 style="margin:0">Weekly Statistics</h3><div class="muted">Last 7 days summary</div></div>
+          </div>
+
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px">
+            <div style="flex:1">
+              <div class="small-muted">Total units purchased (7d)</div>
+              <div id="purchased-7d" style="font-size:28px; font-weight:700">0</div>
+            </div>
+            <div style="flex:1">
+              <div class="small-muted">Total units sold (7d)</div>
+              <div id="sold-7d" style="font-size:28px; font-weight:700">0</div>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="margin:0 0 8px 0">Sales by product (7d)</h4>
+            <div id="sales-bars" style="display:grid; gap:10px"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <footer class="muted">Z9 solutions • Inventory demo • Not for production authentication</footer>
+    </div>
+
+  </main>
+
+  <script src="sen.js"></script>
+</body>
+</html>
